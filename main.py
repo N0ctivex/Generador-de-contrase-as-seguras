@@ -3,20 +3,20 @@ import string
 
 LIMITES = (15, 64)
 TIPOS = {
-    "minúsculas", string.ascii_lowercase,
-    "mayúsculas", string.ascii_uppercase,
-    "números", string.digits,
-    "símbolos", string.punctuation,
+    "minúsculas": string.ascii_lowercase,
+    "mayúsculas": string.ascii_uppercase,
+    "números": string.digits,
+    "símbolos": string.punctuation,
 }
 
 
 def pedir_longitud(): #Pedir al usuario el tamaño de la contraseña
     minimo, maximo = LIMITES #Asigna 15 a min y 64 a max
     while True:
-        entrada = input(f"Longitud de la contraseña ({minimo} a {maximo} ").strip()
+        entrada = input(f"Longitud de la contraseña ({minimo} a {maximo}): ").strip()
         # Quitamos ceros iniciales y evitamos convertir números enormes.
         entrada = entrada.lstrip("0") #quitar los ceros iniciales para aceptar por eejemplo 0015 como 15
-        if entrada.isdecimal() and len(str(maximo)):
+        if entrada.isdecimal() and len(entrada) <= len(str(maximo)):
             longitud = int(entrada) #convertir el numero entero para poder compararlo
             if minimo <= longitud <= maximo: #comprueba el intervalo incluye ambos extremos
                 return longitud #devuelve el numero y termina la solucion
@@ -44,14 +44,13 @@ def elegir_tipos():
         print("Selecciona al menos un grupo.")
 
 
-def generar_contrasena(longitud, grupos):
+def generar_contrasena(longitud, elegidos):
     minimo, maximo = LIMITES #recuperamos los limites para comprobar las llamadas a la funcion
     if not minimo <= longitud <= maximo: # Detecta longitudes inferiores a 15 o superiores a 64
         raise ValueError("Longitud fuera del intervalo númerico")
-    if not elegidos or len(elegidos) > longitud or not all(elegidos) #Detecta una lista vacía, demasiados tipos o alguna cadena vacia
+    if not elegidos or len(elegidos) > longitud or not all(elegidos): #Detecta una lista vacía, demasiados tipos o alguna cadena vacia
         raise ValueError("Selección de caracteres invalida")
-    
-        
+
     permitidos = "".join(elegidos) #une los conjuntos de cadenas sin separadores
     resultado = []
     # Reservamos un carácter de cada grupo para garantizar su presencia.
@@ -60,6 +59,7 @@ def generar_contrasena(longitud, grupos):
 
     while len(resultado) < longitud:
         resultado.append(secrets.choice(permitidos))
+
     # Mezclamos para que los caracteres reservados no queden al inicio.
     secrets.SystemRandom().shuffle(resultado) #Mezcla la lista para que los caracteres obligatorios no querden siempre al incio
     return "".join(resultado)
