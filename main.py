@@ -5,7 +5,7 @@ LIMITES = (15, 64)
 TIPOS = {
     "minúsculas", string.ascii_lowercase,
     "mayúsculas", string.ascii_uppercase,
-    "números", string.digits),
+    "números", string.digits,
     "símbolos", string.punctuation,
 }
 
