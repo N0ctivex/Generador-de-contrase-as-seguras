@@ -47,6 +47,7 @@ Por ejemplo, si un sitio permite letras y números pero rechaza los símbolos, e
 - [Diagrama de flujo de la funcionalidad](diagrama%20de%20funcionalidad.svg)
 - [Diagrama de arquitectura y relación entre funciones](diagrama%20de%20la%20arquitectura.svg)
 
+
 ## Pruebas y resultados
 
 Para repetir las pruebas, ejecuta el siguiente comando desde la carpeta del proyecto.
