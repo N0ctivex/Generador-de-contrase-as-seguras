@@ -24,7 +24,7 @@ Generar contraseñas en la computadora del usuario según la longitud y los tipo
 Con Python 3.8 o posterior, abre una terminal en la carpeta del proyecto y ejecuta el siguiente comando. El programa solo utiliza la biblioteca estándar.
 
 ```bash
-python generador.py
+python main.py
 ```
 
 Si tu equipo reconoce Python como `python3`, usa ese comando en lugar de `python`.
